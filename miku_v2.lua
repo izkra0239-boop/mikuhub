@@ -236,6 +236,7 @@ local TabBattle = createTab("Batalla", "⚔️")
 local TabGeneral = createTab("General", "🏃")
 local TabUtils = createTab("Utilidades", "🛠️")
 local TabSettings = createTab("Ajustes", "🔧")
+local TabCredits = createTab("Créditos", "📜")
 
 TabInfo.Visible = true
 TabButtons["Info"].BackgroundColor3 = mikuColor
@@ -391,6 +392,37 @@ InfoText.TextColor3 = mikuColor
 InfoText.TextSize = 14
 InfoText.Font = Enum.Font.GothamBold
 InfoText.Parent = TabInfo
+
+-- SECCIÓN DE CRÉDITOS
+local CreditsFrame = Instance.new("Frame")
+CreditsFrame.Size = UDim2.new(0.96, 0, 0, 220)
+CreditsFrame.BackgroundColor3 = containerDark
+CreditsFrame.Parent = TabCredits
+
+local CreditsCorner = Instance.new("UICorner")
+CreditsCorner.CornerRadius = UDim.new(0, 8)
+CreditsCorner.Parent = CreditsFrame
+
+local BigMikuTitle = Instance.new("TextLabel")
+BigMikuTitle.Size = UDim2.new(1, 0, 0, 70)
+BigMikuTitle.Position = UDim2.new(0, 0, 0, 15)
+BigMikuTitle.BackgroundTransparency = 1
+BigMikuTitle.Text = "MIKU"
+BigMikuTitle.TextColor3 = mikuColor
+BigMikuTitle.TextSize = 48
+BigMikuTitle.Font = Enum.Font.GothamBlack
+BigMikuTitle.Parent = CreditsFrame
+
+local CreditsText = Instance.new("TextLabel")
+CreditsText.Size = UDim2.new(1, -20, 0, 100)
+CreditsText.Position = UDim2.new(0, 10, 0, 95)
+CreditsText.BackgroundTransparency = 1
+CreditsText.Text = "hecho por hackira\nsugerencis en hackiraOntk"
+CreditsText.TextColor3 = Color3.fromRGB(240, 240, 255)
+CreditsText.TextSize = 14
+CreditsText.Font = Enum.Font.GothamBold
+CreditsText.TextYAlignment = Enum.TextYAlignment.Top
+CreditsText.Parent = CreditsFrame
 
 -- BATALLA
 addToggle(TabBattle, "ESP (Ver Jugadores)", false, function(s) 
@@ -592,4 +624,3 @@ RunService.RenderStepped:Connect(function()
 		if bodyGyro then bodyGyro:Destroy() bodyGyro = nil end
 	end
 end)
-
